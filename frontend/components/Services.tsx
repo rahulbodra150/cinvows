@@ -11,12 +11,12 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const fallbackServices = [
-  { icon: "Camera", title: "Wedding Photography", description: "Capture every beautiful moment of your special day with stunning, high-quality photography.", price: "Starting at ₹20,000" },
-  { icon: "Heart", title: "Pre Wedding Shoot", description: "Romantic and creative pre-wedding photoshoots at stunning locations to tell your love story.", price: "Starting at ₹15,000" },
-  { icon: "Film", title: "Wedding Cinematic Film", description: "Professional cinematic films that bring your wedding memories to life with emotion and artistry.", price: "Starting at ₹35,000" },
-  { icon: "Building2", title: "Commercial Shoot", description: "High-end commercial photography for brands, products, and corporate events.", price: "Starting at ₹25,000" },
-  { icon: "Calendar", title: "Event Coverage", description: "Complete coverage of any event, from birthdays to corporate gatherings.", price: "Starting at ₹12,000" },
-  { icon: "Plane", title: "Drone Videography", description: "Stunning aerial shots and perspectives with professional drone cinematography.", price: "Starting at ₹18,000" },
+  { icon: "Camera", title: "Wedding Photography", description: "Capture every beautiful moment of your special day with stunning, high-quality photography." },
+  { icon: "Heart", title: "Pre Wedding Shoot", description: "Romantic and creative pre-wedding photoshoots at stunning locations to tell your love story." },
+  { icon: "Film", title: "Wedding Cinematic Film", description: "Professional cinematic films that bring your wedding memories to life with emotion and artistry." },
+  { icon: "Building2", title: "Commercial Shoot", description: "High-end commercial photography for brands, products, and corporate events." },
+  { icon: "Calendar", title: "Event Coverage", description: "Complete coverage of any event, from birthdays to corporate gatherings." },
+  { icon: "Plane", title: "Drone Videography", description: "Stunning aerial shots and perspectives with professional drone cinematography." },
 ];
 
 export function Services() {
@@ -27,7 +27,7 @@ export function Services() {
       .getServices()
       .then((data) => {
         if (data && data.length > 0) {
-          setServices(data.map((s: ServiceType) => ({ icon: s.icon, title: s.title, description: s.description, price: s.price })));
+          setServices(data.map((s: ServiceType) => ({ icon: s.icon, title: s.title, description: s.description })));
         }
       })
       .catch(() => { /* keep fallback */ });
@@ -60,7 +60,7 @@ export function Services() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
                   <Card className="h-full bg-[#1A1A1A] border-white/10 hover:border-white/30 hover:shadow-lg transition-all duration-300 group">
-                    <CardHeader>
+                    <CardHeader className="pb-6">
                       <div className="flex items-center gap-4 mb-2">
                         <div className="p-3 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors">
                           <IconComponent className="h-6 w-6 text-white" />
@@ -71,9 +71,6 @@ export function Services() {
                         {service.description}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-white/80">{service.price}</p>
-                    </CardContent>
                   </Card>
                 </motion.div>
               );

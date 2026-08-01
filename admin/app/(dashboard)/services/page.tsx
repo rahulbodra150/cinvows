@@ -15,7 +15,6 @@ interface ServiceItem {
   title: string;
   description: string;
   icon: string;
-  price: string;
   order: number;
   isActive: boolean;
 }
@@ -25,7 +24,7 @@ export default function ServicesPage() {
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<ServiceItem | null>(null);
-  const [form, setForm] = useState({ title: "", description: "", icon: "Camera", price: "", order: 0, isActive: true });
+  const [form, setForm] = useState({ title: "", description: "", icon: "Camera", order: 0, isActive: true });
 
   const fetch = async () => {
     setLoading(true);
@@ -36,8 +35,8 @@ export default function ServicesPage() {
 
   useEffect(() => { fetch(); }, []);
 
-  const reset = () => { setForm({ title: "", description: "", icon: "Camera", price: "", order: 0, isActive: true }); setEditing(null); };
-  const openEdit = (s: ServiceItem) => { setEditing(s); setForm({ title: s.title, description: s.description, icon: s.icon, price: s.price, order: s.order, isActive: s.isActive }); setDialogOpen(true); };
+  const reset = () => { setForm({ title: "", description: "", icon: "Camera", order: 0, isActive: true }); setEditing(null); };
+  const openEdit = (s: ServiceItem) => { setEditing(s); setForm({ title: s.title, description: s.description, icon: s.icon, order: s.order, isActive: s.isActive }); setDialogOpen(true); };
 
   const handleSubmit = async () => {
     try {
@@ -65,9 +64,8 @@ export default function ServicesPage() {
             <div className="space-y-4 mt-4">
               <div className="space-y-2"><Label className="text-white">Title</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="bg-[#0A0A0A] border-white/10 text-white" /></div>
               <div className="space-y-2"><Label className="text-white">Description</Label><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full bg-[#0A0A0A] border border-white/10 text-white rounded-md p-2 min-h-[80px]" /></div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2"><Label className="text-white">Icon Name</Label><Input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="Camera, Heart, Film..." /></div>
-                <div className="space-y-2"><Label className="text-white">Price</Label><Input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="bg-[#0A0A0A] border-white/10 text-white" /></div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2"><Label className="text-white">Order</Label><Input type="number" value={form.order} onChange={(e) => setForm({ ...form, order: +e.target.value })} className="bg-[#0A0A0A] border-white/10 text-white" /></div>
@@ -89,7 +87,6 @@ export default function ServicesPage() {
                 <div>
                   <h3 className="text-white font-medium">{s.title}</h3>
                   <p className="text-sm text-white/60">{s.description.slice(0, 80)}...</p>
-                  <p className="text-sm text-white/80 mt-1">{s.price}</p>
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" className="border-white/10 text-white hover:bg-white/10" onClick={() => openEdit(s)}><Pencil className="h-3 w-3" /></Button>

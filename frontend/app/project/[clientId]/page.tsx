@@ -79,7 +79,7 @@ export default function ClientProjectPage({
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="relative overflow-hidden break-inside-avoid mb-2"
             >
-              <div className="w-full bg-[#1A1A1A] rounded-sm overflow-hidden">
+              <div className="w-full bg-[#1A1A1A] overflow-hidden">
                 <ImageWithFallback
                   src={image}
                   alt={`${project.clientNames} - Photo ${index + 1}`}

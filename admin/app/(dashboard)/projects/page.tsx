@@ -203,7 +203,7 @@ export default function ProjectsPage() {
                 </div>
                 {form.coverImage && (
                   <div className="mt-2 relative inline-block">
-                    <img src={form.coverImage} alt="Cover" className="h-24 w-auto rounded border border-white/10 object-cover" />
+                    <img src={form.coverImage} alt="Cover" className="h-24 w-auto border border-white/10 object-cover" />
                     <button
                       onClick={() => setForm({ ...form, coverImage: "" })}
                       className="absolute -top-2 -right-2 bg-red-500 rounded-full p-0.5"
@@ -248,7 +248,7 @@ export default function ProjectsPage() {
                   <div className="mt-2 flex flex-wrap gap-2">
                     {form.highlights.map((img, idx) => (
                       <div key={idx} className="relative group">
-                        <img src={img} alt={`Highlight ${idx + 1}`} className="h-16 w-16 rounded border border-white/10 object-cover" />
+                        <img src={img} alt={`Highlight ${idx + 1}`} className="h-16 w-16 border border-white/10 object-cover" />
                         <button
                           onClick={() => removeHighlight(idx)}
                           className="absolute -top-1 -right-1 bg-red-500 rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -298,7 +298,7 @@ export default function ProjectsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((project) => (
-            <Card key={project._id} className="bg-[#1A1A1A] border-white/10 overflow-hidden">
+            <Card key={project._id} className="bg-[#1A1A1A] border-white/10 rounded-none overflow-hidden">
               <div className="aspect-[16/10] relative">
                 <ImageWithFallback src={project.coverImage} alt={project.clientNames} className="w-full h-full object-cover" />
                 {!project.isPublished && (

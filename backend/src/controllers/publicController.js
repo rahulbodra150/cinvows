@@ -54,6 +54,15 @@ export const submitQuote = asyncHandler(async (req, res) => {
 });
 
 // ── Site Config ──
+export const getAllConfigs = asyncHandler(async (req, res) => {
+  const configs = await SiteConfig.find({});
+  const configMap = {};
+  configs.forEach((c) => {
+    configMap[c.key] = c.value;
+  });
+  res.json({ success: true, data: configMap });
+});
+
 export const getConfig = asyncHandler(async (req, res) => {
   const config = await SiteConfig.findOne({ key: req.params.key });
   if (!config) {

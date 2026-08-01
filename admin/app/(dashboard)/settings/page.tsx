@@ -25,12 +25,26 @@ export default function SettingsPage() {
   const [uploadingHero, setUploadingHero] = useState(false);
   const heroInputRef = useRef<HTMLInputElement>(null);
 
+  // Contact Info State
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactLocation, setContactLocation] = useState("");
+  const [contactInstagram, setContactInstagram] = useState("");
+  const [contactWhatsapp, setContactWhatsapp] = useState("");
+
   const fetchConfigs = async () => {
     try {
       const res = await apiClient.admin.getConfig();
       setConfigs(res || []);
       const heroConfig = (res || []).find((c: SiteConfigItem) => c.key === "hero_banner");
       if (heroConfig) setHeroBanner(heroConfig.value);
+
+      const findConf = (key: string) => (res || []).find((c: SiteConfigItem) => c.key === key)?.value || "";
+      setContactPhone(findConf("contact_phone"));
+      setContactEmail(findConf("contact_email"));
+      setContactLocation(findConf("contact_location"));
+      setContactInstagram(findConf("contact_instagram"));
+      setContactWhatsapp(findConf("contact_whatsapp"));
     } catch {
       setConfigs([]);
     } finally {
@@ -68,6 +82,25 @@ export default function SettingsPage() {
       fetchConfigs();
     } catch {
       toast.error("Failed to save");
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  const handleContactSave = async () => {
+    setSaving("contact");
+    try {
+      await Promise.all([
+        apiClient.admin.updateConfig("contact_phone", contactPhone),
+        apiClient.admin.updateConfig("contact_email", contactEmail),
+        apiClient.admin.updateConfig("contact_location", contactLocation),
+        apiClient.admin.updateConfig("contact_instagram", contactInstagram),
+        apiClient.admin.updateConfig("contact_whatsapp", contactWhatsapp),
+      ]);
+      toast.success("Contact information saved");
+      fetchConfigs();
+    } catch {
+      toast.error("Failed to save contact info");
     } finally {
       setSaving(null);
     }
@@ -194,6 +227,41 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
+      {/* Contact Settings */}
+      <Card className="bg-[#1A1A1A] border-white/10">
+        <CardHeader>
+          <CardTitle className="text-white">Contact Information</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-white">Phone Number</Label>
+              <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="+91 98765 43210" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white">Email Address</Label>
+              <Input value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="hello@cinevows.com" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white">Location</Label>
+              <Input value={contactLocation} onChange={(e) => setContactLocation(e.target.value)} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="Mumbai, India" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white">Instagram Handle</Label>
+              <Input value={contactInstagram} onChange={(e) => setContactInstagram(e.target.value)} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="@cinevows_photography" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white">WhatsApp Number</Label>
+              <Input value={contactWhatsapp} onChange={(e) => setContactWhatsapp(e.target.value)} className="bg-[#0A0A0A] border-white/10 text-white" placeholder="918709466437 (no + sign)" />
+            </div>
+          </div>
+          <Button onClick={handleContactSave} disabled={saving === "contact"} className="w-full md:w-auto bg-white text-black hover:bg-white/90">
+            <Save className="h-3 w-3 mr-1" />
+            {saving === "contact" ? "Saving..." : "Save Contact Info"}
+          </Button>
+        </CardContent>
+      </Card>
+
       {/* Add New Setting */}
       <Card className="bg-[#1A1A1A] border-white/10">
         <CardHeader>
@@ -234,17 +302,17 @@ export default function SettingsPage() {
       {/* Existing Settings */}
       <Card className="bg-[#1A1A1A] border-white/10">
         <CardHeader>
-          <CardTitle className="text-white">Site Configuration</CardTitle>
+          <CardTitle className="text-white">General Settings & Configs</CardTitle>
         </CardHeader>
         <CardContent>
-          {configs.filter((c) => c.key !== "hero_banner").length === 0 ? (
+          {configs.filter((c) => !["hero_banner", "contact_phone", "contact_email", "contact_location", "contact_instagram", "contact_whatsapp"].includes(c.key)).length === 0 ? (
             <p className="text-white/40 text-center py-8">
-              No settings configured yet. Add your first setting above.
+              No additional settings configured yet.
             </p>
           ) : (
             <div className="space-y-4">
               {configs
-                .filter((c) => c.key !== "hero_banner")
+                .filter((c) => !["hero_banner", "contact_phone", "contact_email", "contact_location", "contact_instagram", "contact_whatsapp"].includes(c.key))
                 .map((config) => (
                   <div
                     key={config.key}

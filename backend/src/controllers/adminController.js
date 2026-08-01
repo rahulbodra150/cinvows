@@ -177,6 +177,7 @@ export const updateUserRole = asyncHandler(async (req, res) => {
 // ── Config ──
 export const getConfigs = asyncHandler(async (_req, res) => {
   const configs = await SiteConfig.find();
+  console.log("Admin getConfigs returning:", configs);
   res.json({ success: true, data: configs });
 });
 

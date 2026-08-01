@@ -30,7 +30,6 @@ export interface Service {
   title: string;
   description: string;
   icon: string;
-  price: string;
   order: number;
   isActive: boolean;
 }
@@ -109,6 +108,11 @@ export const apiClient = {
 
   submitQuote: async (quoteData: Omit<QuoteRequest, "_id" | "status" | "createdAt">): Promise<QuoteRequest> => {
     const { data } = await api.post("/quotes", quoteData);
+    return data.data;
+  },
+
+  getAllConfig: async () => {
+    const { data } = await api.get(`/config`);
     return data.data;
   },
 

@@ -1,9 +1,11 @@
 "use client";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Phone, Mail, MapPin, Instagram, Facebook, Twitter, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { apiClient } from "@/lib/api";
 
-const contactInfo = [
+const fallbackContactInfo = [
   {
     icon: Phone,
     label: "Phone",
@@ -37,8 +39,50 @@ const socialLinks = [
 ];
 
 export function Contact() {
+  const [contactInfo, setContactInfo] = useState(fallbackContactInfo);
+  const [whatsappPhone, setWhatsappPhone] = useState("918709466437");
+
+  useEffect(() => {
+    apiClient.getAllConfig().then((data) => {
+      if (data) {
+        const phone = data.contact_phone || "+91 98765 43210";
+        setContactInfo([
+          {
+            icon: Phone,
+            label: "Phone",
+            value: phone,
+            link: `tel:${phone.replace(/\s/g, "")}`,
+          },
+          {
+            icon: Mail,
+            label: "Email",
+            value: data.contact_email || "hello@cinevows.com",
+            link: `mailto:${data.contact_email || "hello@cinevows.com"}`,
+          },
+          {
+            icon: MapPin,
+            label: "Location",
+            value: data.contact_location || "Mumbai, Maharashtra, India",
+            link: null,
+          },
+          {
+            icon: Instagram,
+            label: "Instagram",
+            value: data.contact_instagram || "@cinevows_photography",
+            link: data.contact_instagram_url || "https://instagram.com",
+          },
+        ]);
+        if (data.contact_whatsapp) {
+          setWhatsappPhone(data.contact_whatsapp.replace(/\D/g, ""));
+        } else if (data.contact_phone) {
+          setWhatsappPhone(data.contact_phone.replace(/\D/g, ""));
+        }
+      }
+    }).catch(() => {});
+  }, []);
+
   const handleWhatsApp = () => {
-    window.open("https://wa.me/918709466437?text=Hi, I would like to inquire about your photography services", "_blank");
+    window.open(`https://wa.me/${whatsappPhone}?text=Hi, I would like to inquire about your photography services`, "_blank");
   };
 
   return (
