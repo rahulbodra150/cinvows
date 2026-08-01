@@ -89,7 +89,7 @@ export function Pricing({ onScrollTo }: PricingProps) {
             Choose the perfect package for your special day
           </p>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className={`grid gap-8 ${pricingPlans.length === 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'md:grid-cols-3'}`}>
             {pricingPlans.map((plan, index) => (
               <motion.div
                 key={plan.name}

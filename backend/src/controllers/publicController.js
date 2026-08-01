@@ -16,7 +16,12 @@ export const getProjects = asyncHandler(async (req, res) => {
   res.json({ success: true, data: projects });
 });
 
+import mongoose from "mongoose";
+
 export const getProject = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(404).json({ success: false, error: "Project not found" });
+  }
   const project = await Project.findById(req.params.id);
   if (!project) {
     return res.status(404).json({ success: false, error: "Project not found" });

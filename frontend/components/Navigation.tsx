@@ -24,12 +24,20 @@ export function Navigation({ onScrollTo }: NavigationProps) {
   }, []);
 
   const navItems = [
-    { label: "Home", id: "hero" },
-    { label: "Work", id: "portfolio" },
-    { label: "Contact Us", id: "contact" },
+    { label: "Home", id: "hero", href: null },
+    { label: "Work", id: "portfolio", href: "/work" },
+    { label: "Contact Us", id: "contact", href: null },
   ];
 
-  const handleClick = (id: string) => {
+  const handleClick = (item: { id: string; href: string | null }) => {
+    // If item has a dedicated page, navigate there
+    if (item.href) {
+      router.push(item.href);
+      setIsMobileMenuOpen(false);
+      return;
+    }
+
+    const id = item.id;
     // If we're not on the home page, navigate to home first
     if (pathname !== "/") {
       router.push("/");
@@ -77,7 +85,7 @@ export function Navigation({ onScrollTo }: NavigationProps) {
               {navItems.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => handleClick(item.id)}
+                  onClick={() => handleClick(item)}
                   className="text-white hover:text-white/70 transition-colors"
                 >
                   {item.label}
@@ -133,7 +141,7 @@ export function Navigation({ onScrollTo }: NavigationProps) {
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => handleClick(item.id)}
+                onClick={() => handleClick(item)}
                 className="text-2xl text-white hover:text-white/70 transition-colors"
               >
                 {item.label}

@@ -1,17 +1,31 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { useRouter, usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { apiClient } from "@/lib/api";
 
 interface HeroProps {
   onScrollTo?: (section: string) => void;
 }
 
+const DEFAULT_HERO_IMAGE = "https://images.unsplash.com/photo-1652195720148-4f6d3d761aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjB3ZWRkaW5nJTIwY291cGxlJTIwZ29sZGVuJTIwaG91cnxlbnwxfHx8fDE3NzM2NjMxODV8MA&ixlib=rb-4.1.0&q=80&w=1080";
+
 export function Hero({ onScrollTo }: HeroProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [heroImage, setHeroImage] = useState(DEFAULT_HERO_IMAGE);
+
+  useEffect(() => {
+    apiClient
+      .getConfig("hero_banner")
+      .then((value) => {
+        if (value) setHeroImage(value);
+      })
+      .catch(() => { /* keep default */ });
+  }, []);
 
   const handleScrollClick = () => {
     if (pathname !== "/") {
@@ -36,7 +50,7 @@ export function Hero({ onScrollTo }: HeroProps) {
       {/* Full-Width Hero Image */}
       <div className="absolute inset-0">
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1652195720148-4f6d3d761aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjB3ZWRkaW5nJTIwY291cGxlJTIwZ29sZGVuJTIwaG91cnxlbnwxfHx8fDE3NzM2NjMxODV8MA&ixlib=rb-4.1.0&q=80&w=1080"
+          src={heroImage}
           alt="Luxury wedding couple"
           className="h-full w-full object-cover"
         />
